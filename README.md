@@ -6,13 +6,15 @@ Personal portfolio site for Margeaux Corrigan, EE student at Brown University.
 
 ## About
 
-A single static HTML page with a light circuit-board theme: a purple hero band, a faint dot grid, and project cards built around photos, key numbers, and expandable write-ups. No frameworks and no build step. The small script handles the photo viewer and a ⌘K quick menu for jumping between sections.
+A single static HTML page with a light circuit-board theme: a purple hero band, a faint dot grid, and project cards built around photos, key numbers, and expandable write-ups. No frameworks and no build step. The small script handles the photo viewer and the expandable write-ups.
 
 ## Stack
 
 - HTML / CSS / JavaScript (inline in `index.html`)
 - [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) via Google Fonts
 - Hosted on GitHub Pages
+
+The site's code was written with AI assistance. I'm an electrical engineer, not a web developer; the engineering projects it shows are my own.
 
 ## Sections
 
@@ -25,7 +27,7 @@ A single static HTML page with a light circuit-board theme: a purple hero band, 
 ## Projects featured
 
 - Bare-Metal Driver Stack: portable GPIO, SysTick, UART, I2C, and BMP390 drivers, hardware-verified on the RP2040 (no HAL) and the STM32G431 (HAL backend); host unit tests and CI for both targets
-- Rocket Payload Sensor System: bare-metal Ada firmware on RP2040 that logged 25 hours with no dropped records, flown as a payload on a live high-power rocket launch
+- Rocket Payload Sensor System: bare-metal Ada firmware on RP2040, flown on two high-power launches; v2 added launch detection and logged 100 Hz from liftoff to landing with 0 errors
 - Boba Machine: self-serve milk tea machine with phone ordering, ESP32-based dispensing, and a ratings-trained recipe model
 
 ## Previous designs

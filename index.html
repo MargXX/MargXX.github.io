@@ -61,15 +61,9 @@
   .nav { display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 16px; }
   .logo { font: 700 14px var(--mono); letter-spacing: .08em; color: var(--silk); text-decoration: none; display: flex; align-items: center; gap: 10px; }
   .logo .fid { width: 14px; height: 14px; border-radius: 50%; background: var(--copper); box-shadow: 0 0 0 3px var(--mask-3), 0 0 0 4px var(--copper-2); }
-  .nav ul { list-style: none; display: flex; gap: 22px; }
+  .nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
   .nav ul a { font: 500 13px var(--mono); color: var(--silk-2); text-decoration: none; }
-  .nav ul a span { color: var(--copper); margin-right: 6px; }
   .nav ul a:hover { color: var(--silk); }
-  .kbd-btn {
-    font: 500 12px var(--mono); color: var(--silk); background: var(--mask-2);
-    border: 1px solid rgba(13,13,26,0.138); border-radius: 6px; padding: 6px 10px; cursor: pointer;
-  }
-  .kbd-btn:hover { border-color: var(--copper); }
 
   /* ---------- section heading ---------- */
   section { padding: 52px 0 0; }
@@ -145,7 +139,7 @@
   details.writeup summary::-webkit-details-marker { display: none; }
   details.writeup summary::before { content: "+ "; }
   details.writeup[open] summary::before { content: "− "; }
-  details.writeup h4 { font: 700 12px var(--mono); color: var(--silk); text-transform: uppercase; letter-spacing: .08em; margin: 14px 0 4px; }
+  details.writeup h4, .writeup-full h4 { font: 700 12px var(--mono); color: var(--silk); text-transform: uppercase; letter-spacing: .08em; margin: 14px 0 4px; }
   details.writeup p { font-size: 14.5px; }
   .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--copper); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .linkish:hover { color: var(--silk); }
@@ -155,6 +149,16 @@
     background: var(--mask-3); border: 1px solid rgba(13,13,26,0.077);
     display: flex; flex-direction: column; transition: border-color .15s, transform .15s;
   }
+  .card.expandable { cursor: pointer; }
+  .card.expandable details.writeup[open] > div { cursor: auto; }
+  /* open write-up: photo floats so the text wraps into the space under it */
+  .card.feature.open { display: block; }
+  .card.feature.open::after { content: ""; display: block; clear: both; }
+  .card.feature.open .media { float: left; width: 50%; box-sizing: border-box; margin-right: 28px; background: var(--mask-3); }
+  .card.feature.open:nth-of-type(2) .media { float: right; margin: 0 0 0 28px; }
+  .card.feature.open .body { display: block; }
+  .card.feature.open details.writeup[open] > div { clear: both; padding-top: 4px; }
+  .card.feature.open .body ul { overflow: hidden; padding-left: 18px; margin-left: 0; }
   .card:hover { box-shadow: 0 16px 48px rgba(0,0,0,.08), 0 0 0 1px rgba(99,102,241,.15); border-color: rgba(99,102,241,.6); transform: translateY(-2px); }
   .card[hidden] { display: none; }
   .card .shot { aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid rgba(13,13,26,0.077); background: var(--mask-2); }
@@ -194,7 +198,6 @@
   /* ---------- footer ---------- */
   footer { margin-top: 56px; border-top: 1px solid rgba(99,102,241,.25); background: var(--mask-3); }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 22px; padding-bottom: 26px; font: 12px var(--mono); color: var(--silk-3); }
-  kbd { font: 11px var(--mono); border: 1px solid rgba(13,13,26,0.165); border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; color: var(--silk); }
 
 
   /* ---------- purple board band (hero + footer) ---------- */
@@ -215,26 +218,15 @@
   footer.board { border-top: 0; }
   footer.board .wrap { color: var(--silk-2); }
 
-  /* ---------- console (command palette) ---------- */
-  .console { border: 0; padding: 0; background: transparent; width: min(560px, 92vw); margin: 12vh auto auto; }
-  .console::backdrop { background: rgba(13,13,26,.3); backdrop-filter: blur(2px); }
-  .console .box { background: #ffffff; border: 1px solid var(--copper-2); border-radius: 12px; overflow: hidden; box-shadow: 0 30px 80px rgba(13,13,26,.18); font-family: var(--mono); color: var(--silk); }
-  .console .prompt { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid rgba(13,13,26,0.066); }
-  .console .prompt span { color: var(--ok); font-size: 14px; white-space: nowrap; }
-  .console input { border: 0; background: transparent; padding: 0; font: 14px var(--mono); color: var(--silk); width: 100%; outline: none; }
-  .console ul { list-style: none; max-height: 320px; overflow: auto; padding: 6px; }
-  .console li { padding: 9px 12px; border-radius: 7px; font-size: 13px; display: flex; justify-content: space-between; cursor: pointer; color: var(--silk-2); }
-  .console li small { color: var(--silk-3); }
-  .console li[aria-selected="true"] { background: var(--mask-2); color: var(--silk); }
-  .console li[aria-selected="true"]::before { content: "›"; color: var(--copper); margin-right: 8px; }
-  .console li { gap: 12px; }
-  .console .hint { padding: 9px 16px; border-top: 1px solid rgba(13,13,26,0.066); font-size: 11px; color: var(--silk-3); display: flex; gap: 14px; }
-  .console .out { padding: 10px 16px; font-size: 12px; color: var(--ok); border-top: 1px solid rgba(13,13,26,0.066); }
-  .console .out:empty { display: none; }
 
 
   @media (max-width: 860px) {
-    .nav ul { display: none; }
+    .nav ul { gap: 14px; }
+    .nav ul a { font-size: 12px; }
+    .logo { font-size: 12px; }
+  }
+  @media (max-width: 520px) {
+    .logo { font-size: 0; gap: 0; }
     .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 32px; }
     .footprint { max-width: 320px; }
     .bom { grid-template-columns: 1fr; }
@@ -243,6 +235,7 @@
     .card.feature { grid-template-columns: 1fr; }
     .card.feature .media, .card.feature:nth-of-type(2) .media { order: 0; padding: 16px 16px 0; }
     .card.feature .body { padding: 20px; }
+    .card.feature.open .media { float: none !important; width: auto; margin: 0 !important; }
     .metrics { grid-template-columns: 1fr 1fr; }
     .side { grid-template-columns: 1fr 1fr; }
   }
@@ -267,7 +260,6 @@
       <li><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="kbd-btn" id="openConsole" aria-label="Open quick menu">Menu ⌘K</button>
   </div>
 </header>
 
@@ -341,18 +333,19 @@
         <div class="media">
           <div class="shot" style="--pos: 50% 47%"><img src="images/Rocket_Payload_Final_Programming.jpeg" alt="Rocket payload board connected for final programming"></div>
           <div class="metrics">
-          <div><b>377 m</b><span>apogee AGL</span></div>
-          <div><b>438,858</b><span>samples logged</span></div>
-          <div><b>0</b><span>dropped intervals</span></div>
-          <div><b>25 h</b><span>continuous run</span></div>
+          <div><b>2</b><span>flights, same board</span></div>
+          <div><b>377 m</b><span>peak apogee AGL</span></div>
+          <div><b>17×</b><span>flight data, v1 to v2</span></div>
+          <div><b>0</b><span>errors or gaps (v2)</span></div>
         </div>
         </div>
         <div class="body">
-          <div class="ref"><span>FEB – APR 2026</span><span class="st">FLOWN</span></div>
+          <div class="ref"><span>FEB – APR, NOV 2026</span><span class="st">FLOWN TWICE</span></div>
           <h3>Rocket Payload Sensor System</h3>
-          <p>Bare-metal Ada firmware on an RP2040, logging a BMP390 barometer and LSM9DS1 IMU to SPI flash through a live high-power launch. Written under weekly review from an AdaCore engineer.</p>
+          <p>Bare-metal Ada firmware on an RP2040, logging a BMP390 barometer and LSM9DS1 IMU to SPI flash. Flown on two high-power launches, with a firmware rework in between based on what the first flight's data showed. The first version was written under weekly review from an AdaCore engineer.</p>
           <ul>
-            <li>Built a W25Q128 flash logger and sized the sample rate so the whole mission fit in 16 MB</li>
+            <li>v1 traded sample rate for endurance to log 25 hours in 16 MB; v2 detects launch and jumps from 10 Hz to 100 Hz</li>
+            <li>v2 logged 3,748 samples from liftoff to landing, vs. about 222 on v1, with 0 missed deadlines and 0 errors</li>
             <li>Caught a 1.5× count-to-g error by checking the pad data against a static 1 G</li>
             <li>Replaced HAL SPI transmit after early chip-select release silently truncated flash writes</li>
           </ul>
@@ -361,14 +354,18 @@
             <div>
               <h4>Rate vs. endurance</h4>
               <p>The system ran at 100+ Hz on the bench, but about 21 hours of storage, drive, and pad wait had to fit in 16 MB. I traded sample rate for endurance and flew at 4.9 Hz. Logging ran for 24.96 hours straight with no dropped records.</p>
-              <h4>What the flight showed</h4>
-              <p>Boost and ejection read 18.1 G and 22 G, past the IMU's ±16 G linear range, so I treat those values as indicative rather than calibrated. Sensor compensation is applied offline in Python.</p>
+              <h4>What the first flight showed</h4>
+              <p>Boost and ejection read 18.1 G and 22 G, past the IMU's rated ±16 G range, so I treat those values as indicative rather than calibrated. Sensor compensation is applied offline in Python. The bigger problem was coverage: at 4.9 Hz, only about 222 samples landed inside the 45-second flight.</p>
+              <h4>Version 2: same board, new firmware</h4>
+              <p>v2 checks the accelerometer every 10 ms tick. After 100 ms above 3 G it declares launch and switches from 10 Hz to 100 Hz for ten minutes, then drops back and re-arms. A fixed 10 ms deadline replaced the old flat delay, so timing can't drift, and every flash page records missed deadlines, errors, logging rate and format version. A recovered log shows how the firmware performed, not just what it measured.</p>
+              <h4>The second flight</h4>
+              <p>The logger sat on the pad for 6.1 hours with no false triggers, then recorded 3,748 samples from liftoff to landing with 0 missed deadlines, 0 errors and no sequence gaps. Apogee was 358 m. Integrating the IMU twice gave 328 m, and the two vertical speed estimates agree through most of coast. Checking the accelerometer against gravity on the pad also showed that its "±16 G" setting spans about ±24 G in raw counts. That's the same 1.5× factor behind the conversion error I caught after flight 1.</p>
               <h4>What it changed</h4>
-              <p>The flight set two requirements for the STM32G431 flight computer I'm building. It needs to arm on launch detect with a circular pre-buffer, so storage doesn't dictate sample rate. It also needs a dedicated high-G accelerometer.</p>
+              <p>v2 brought launch detection to the payload. The STM32G431 flight computer I'm building still needs two things this board can't do: a circular pre-buffer, since v2 logs the 100 ms before detection at only 10 Hz, and a dedicated high-G accelerometer, since the second landing pinned one axis at the IMU's limit.</p>
             </div>
           </details>
           <div class="tags"><span class="tag">Ada</span><span class="tag">RP2040</span><span class="tag">I2C</span><span class="tag">SPI flash</span><span class="tag">Python</span></div>
-          <div class="links"><button class="linkish" data-open="images/kicad_schematic.png" data-cap="Payload schematic: Pico, BMP390, LSM9DS1 and W25Q128 flash">View schematic ⤢</button></div>
+          <div class="links"><button class="linkish" data-open="images/flight_2026-11-15.png" data-cap="Second flight: altitude and acceleration. Apogee 358 m at 8 s, boost 18.2 G.">View flight data ⤢</button><button class="linkish" data-open="images/kicad_schematic.png" data-cap="Payload schematic: Pico, BMP390, LSM9DS1 and W25Q128 flash">View schematic ⤢</button><a href="https://github.com/MargXX/ada-flight-logger" target="_blank" rel="noopener">v2 source on GitHub ↗</a></div>
         </div>
       </article>
 
@@ -497,15 +494,6 @@
   <p id="lbCap"></p>
 </dialog>
 
-<!-- console -->
-<dialog class="console" id="console" aria-label="Quick menu">
-  <div class="box">
-    <div class="prompt"><span>Go to</span><input id="cmd" placeholder="projects, resume, email…" autocomplete="off" spellcheck="false" aria-controls="cmdList"></div>
-    <ul id="cmdList" role="listbox"></ul>
-    <div class="out" id="cmdOut"></div>
-    <div class="hint"><span><kbd>↑</kbd><kbd>↓</kbd> select</span><span><kbd>↵</kbd> run</span><span><kbd>esc</kbd> close</span></div>
-  </div>
-</dialog>
 
 
 <script>
@@ -523,55 +511,20 @@
   document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
   lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
 
-  /* ---- console ---- */
-  var con = document.getElementById('console'), input = document.getElementById('cmd'),
-      list = document.getElementById('cmdList'), out = document.getElementById('cmdOut');
-  function go(id) { return function () { con.close(); document.getElementById(id).scrollIntoView(); }; }
-  var commands = [
-    { name: 'projects', desc: 'section', run: go('projects') },
-    { name: 'toolkit', desc: 'section', run: go('toolkit') },
-    { name: 'experience', desc: 'section', run: go('experience') },
-    { name: 'contact', desc: 'section', run: go('contact') },
-    { name: 'resume', desc: 'PDF', run: function () { con.close(); window.open('assets/resume.pdf', '_blank'); } },
-    { name: 'email', desc: 'copy my address', run: function () {
-        var a = 'margeauxcorrigan@gmail.com';
-        if (navigator.clipboard) navigator.clipboard.writeText(a).then(function () { out.textContent = 'Copied ' + a; }, function () { out.textContent = a; });
-        else out.textContent = a;
-      } },
-    { name: 'github', desc: 'MargXX', run: function () { con.close(); window.open('https://github.com/MargXX', '_blank'); } }
-  ];
-  var sel = 0, visible = commands;
-  function render() {
-    var q = input.value.trim().toLowerCase();
-    visible = commands.filter(function (c) { return c.name.indexOf(q) > -1 || c.desc.indexOf(q) > -1; });
-    if (sel >= visible.length) sel = 0;
-    list.innerHTML = '';
-    visible.forEach(function (c, i) {
-      var li = document.createElement('li');
-      li.setAttribute('role', 'option');
-      li.setAttribute('aria-selected', i === sel ? 'true' : 'false');
-      li.innerHTML = '<span>' + c.name + '</span><small>' + c.desc + '</small>';
-      li.addEventListener('mouseenter', function () { sel = i; render(); });
-      li.addEventListener('click', function () { c.run(); });
-      list.appendChild(li);
+  /* ---- click anywhere on a card to open its write-up ---- */
+  document.querySelectorAll('.card').forEach(function (card) {
+    var d = card.querySelector('details.writeup');
+    if (!d) return;
+    card.classList.add('expandable');
+    d.addEventListener('toggle', function () { card.classList.toggle('open', d.open); });
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button, summary')) return;          // links, lightbox, summary handle themselves
+      if (d.open && d.contains(e.target)) return;                        // reading the write-up shouldn't close it
+      if (String(window.getSelection())) return;                   // selecting text isn't a click
+      d.open = !d.open;
     });
-    if (!visible.length) list.innerHTML = '<li><span>No matches</span></li>';
-  }
-  function openConsole() { input.value = ''; out.textContent = ''; sel = 0; render(); con.showModal(); input.focus(); }
-  document.getElementById('openConsole').addEventListener('click', openConsole);
-  document.addEventListener('keydown', function (e) {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); con.open ? con.close() : openConsole(); }
   });
-  input.addEventListener('input', function () { sel = 0; out.textContent = ''; render(); });
-  input.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(visible.length, 1); render(); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + visible.length) % Math.max(visible.length, 1); render(); }
-    else if (e.key === 'Enter') {
-      e.preventDefault();
-      if (visible[sel]) visible[sel].run();
-    }
-  });
-  con.addEventListener('click', function (e) { if (e.target === con) con.close(); });
+
 })();
 </script>
 </body>
