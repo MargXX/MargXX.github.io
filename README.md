@@ -28,9 +28,9 @@ The site's code was written with AI assistance. I'm an electrical engineer, not 
 
 - Bare-Metal Driver Stack: portable GPIO, SysTick, UART, I2C, and BMP390 drivers, hardware-verified on the RP2040 (no HAL) and the STM32G431 (HAL backend); host unit tests and CI for both targets
 - Rocket Payload Sensor System: bare-metal Ada firmware on RP2040, flown on two high-power launches; v2 added launch detection and logged 100 Hz from liftoff to landing with 0 errors
-- Boba Machine: self-serve milk tea machine with phone ordering, ESP32-based dispensing, and a ratings-trained recipe model
 
 ## Previous designs
 
+- [`circuit-site`](https://github.com/MargXX/MargXX.github.io/tree/circuit-site): circuit-board layout, including the Boba Machine project
 - [`datasheet-site`](https://github.com/MargXX/MargXX.github.io/tree/datasheet-site): component-datasheet layout
 - [`classic-site`](https://github.com/MargXX/MargXX.github.io/tree/classic-site): original card-based design
