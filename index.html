@@ -355,7 +355,7 @@
               <h4>Rate vs. endurance</h4>
               <p>The system ran at 100+ Hz on the bench, but about 21 hours of storage, drive, and pad wait had to fit in 16 MB. I traded sample rate for endurance and flew at 4.9 Hz. Logging ran for 24.96 hours straight with no dropped records.</p>
               <h4>What the first flight showed</h4>
-              <p>Boost and ejection read 18.1 G and 22 G, past the IMU's rated ±16 G range, so I treat those values as indicative rather than calibrated. Sensor compensation is applied offline in Python. The bigger problem was coverage: at 4.9 Hz, only about 222 samples landed inside the 45-second flight.</p>
+              <p>Boost and ejection both exceeded the IMU's ±16 G range, so peak values are indicative rather than calibrated. Sensor compensation is applied offline in Python. The bigger problem was coverage: at 4.9 Hz, only about 222 samples landed inside the 45-second flight.</p>
               <h4>Version 2: same board, new firmware</h4>
               <p>v2 checks the accelerometer every 10 ms tick. After 100 ms above 3 G it declares launch and switches from 10 Hz to 100 Hz for ten minutes, then drops back and re-arms. A fixed 10 ms deadline replaced the old flat delay, so timing can't drift, and every flash page records missed deadlines, errors, logging rate and format version. A recovered log shows how the firmware performed, not just what it measured.</p>
               <h4>The second flight</h4>
@@ -378,7 +378,7 @@
         <div><span>Microcontrollers</span><span>RP2040, STM32G4</span></div>
         <div><span>Languages</span><span>C, Ada, Python</span></div>
         <div><span>Protocols</span><span>I2C, SPI, UART</span></div>
-        <div><span>PCB design</span><span>KiCad</span></div>
+        <div><span>Schematics &amp; PCB</span><span>KiCad</span></div>
         <div><span>CAD</span><span>SolidWorks, Fusion 360</span></div>
         <div><span>Lab equipment</span><span>Scope, logic analyzer, NanoVNA</span></div>
         <div><span>Testing</span><span>Unity/CTest, pytest, CI</span></div>
@@ -400,7 +400,7 @@
         <div class="when">JUN 2026 – PRESENT</div>
         <h3>Brown Interactive 3D Vision &amp; Learning Lab</h3>
         <div class="role">Undergraduate Researcher · Advisor: Prof. Srinath Sridhar</div>
-        <ul><li>Camera rig fleet maintenance, LED module PCB, and co-leading a partner lab's data capture project.</li></ul>
+        <ul><li>Camera rig fleet maintenance, a co-designed LED module PCB, and co-leading a partner lab's data capture project.</li></ul>
       </div>
       <div class="node">
         <div class="when">DEC 2025 – PRESENT</div>
@@ -418,12 +418,6 @@
         <div class="when">MAR 2026 – PRESENT</div>
         <h3>Brown Space Engineering</h3>
         <div class="role">Communications Team Member</div>
-      </div>
-      <div class="node">
-        <div class="when">JUN 2024 – OCT 2024</div>
-        <h3>Persistence Labs Inc.</h3>
-        <div class="role">Strategy Intern</div>
-        <ul><li>Ran beta testing across 10+ iterations of an AI social app and turned the findings into feature priorities.</li></ul>
       </div>
     </div>
   </section>

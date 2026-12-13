@@ -18,9 +18,9 @@ The site's code was written with AI assistance. I'm an electrical engineer, not 
 
 ## Sections
 
-- **Projects:** three featured builds, each with a photo, stats, highlights, and a full write-up
+- **Projects:** two featured builds, each with a photo, stats, highlights, and a full write-up
 - **Toolkit**
-- **Experience:** timeline of GE Aerospace (incoming co-op), IVL Lab, AdaCore, Brown Rocketry, Brown Space Engineering, and Persistence Labs
+- **Experience:** timeline of GE Aerospace (incoming co-op), IVL Lab, AdaCore, Brown Rocketry, and Brown Space Engineering
 - **On the side**
 - **Contact**
 
@@ -28,9 +28,3 @@ The site's code was written with AI assistance. I'm an electrical engineer, not 
 
 - Bare-Metal Driver Stack: portable GPIO, SysTick, UART, I2C, and BMP390 drivers, hardware-verified on the RP2040 (no HAL) and the STM32G431 (HAL backend); host unit tests and CI for both targets
 - Rocket Payload Sensor System: bare-metal Ada firmware on RP2040, flown on two high-power launches; v2 added launch detection and logged 100 Hz from liftoff to landing with 0 errors
-
-## Previous designs
-
-- [`circuit-site`](https://github.com/MargXX/MargXX.github.io/tree/circuit-site): circuit-board layout, including the Boba Machine project
-- [`datasheet-site`](https://github.com/MargXX/MargXX.github.io/tree/datasheet-site): component-datasheet layout
-- [`classic-site`](https://github.com/MargXX/MargXX.github.io/tree/classic-site): original card-based design
