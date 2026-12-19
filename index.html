@@ -321,7 +321,7 @@
               <h4>The datasheet was wrong</h4>
               <p>Sensor init kept failing, and I traced it to a BMP390 register whose power-on value doesn't match the published datasheet. I reproduced it on the STM32 with a completely different I2C implementation to rule out my own driver. The repo documents the evidence and explains why the host tests couldn't have caught it.</p>
               <h4>Porting to the STM32</h4>
-              <p>The STM32 UART and I2C drivers implement the same public headers as the RP2040 versions, with ST's HAL running on my clock and SysTick timebase instead of taking them over. When UART output didn't arrive, I read the peripheral registers over SWD, which showed the firmware was transmitting correctly and traced the fault to board-level pin routing.</p>
+              <p>The STM32 UART and I2C drivers implement the same public headers as the RP2040 versions, with ST's HAL running on my clock and SysTick timebase instead of taking them over.</p>
             </div>
           </details>
           <div class="tags"><span class="tag">C</span><span class="tag">RP2040</span><span class="tag">STM32G4</span><span class="tag">CMake</span><span class="tag">Unity/CTest</span><span class="tag">OpenOCD</span></div>
